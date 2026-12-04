@@ -2,11 +2,13 @@
 
 A small, **fully synthetic** hospital that runs on a computer and checks itself.
 
-It replays one 12-hour shift of a made-up medical-surgical unit (4 beds, 1 prescriber,
+It replays 12-hour and 24-hour shifts of a made-up medical-surgical unit (4 beds, 1 prescriber,
 1 pharmacist, 2 nurses, a handful of drugs) as a list of events: admit a patient, order a drug,
 verify it, dispense it, give it, observe the patient, release the bed. After every event, a
 checker asks: *is this still safe and consistent?* The rules it asks are called **invariants**.
-If an event breaks one, it is rejected and the checker says which rule and why.
+If an event breaks one, it is rejected and the checker says which rule and why. Later phases add
+labs, transfers, controlled substances, shift handoffs, stale MAR and missed-scan records, and a
+read-only export for RxOptima tools.
 
 It was built to test pharmacy workflow tools against a realistic, repeatable hospital, without
 ever touching real data.
@@ -15,6 +17,21 @@ ever touching real data.
 > event here is invented. Nothing in this project is medical, pharmacy or clinical guidance, and
 > it must not be used to make care decisions. It contains no real patient data and no data from
 > any real health system.
+
+## Phases
+
+Eight phases, each built, verified and locked before the next:
+
+- **1**: The core 12-hour shift: admit, order, verify, dispense, give, observe, discharge, with bed, dose, stock and schedule rules. (INV-01 to INV-32)
+- **2A**: Lab tests: collection clocks, result timing, and no discharge with a result still pending. (INV-33 to INV-35)
+- **2B**: Places: watch flags, wrong-place and out-of-service beds, and patient transfers. (INV-36 to INV-39)
+- **2C**: Shared resources such as blood units: unit tracking, naming, and misses caused by stockouts. (INV-40 to INV-42)
+- **3A**: 24-hour shifts: day-to-night handoff that covers every nurse and pharmacist and every open task. (INV-46 to INV-48)
+- **3B**: Controlled substances: witnessed waste, vault-to-cabinet custody transfers, and count reconciliation. (INV-43 to INV-45)
+- **3C**: Stale MAR views and missed barcode scans: what each person saw versus what really happened. (INV-49 to INV-51)
+- **3D**: Read-only RxOptima export: data bundles for four pharmacy tools, checked for shape, freshness and traceability. (INV-52 to INV-54)
+
+See the [scenario report](https://kdumas31.github.io/hospital-sandbox/report.html) and the [demo page](https://kdumas31.github.io/hospital-sandbox/).
 
 ## What is in it
 

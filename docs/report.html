@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-Hospital Model — Phase 1 + 2A–2C + 3A–3D verified run</title>
+<style>
+  :root {
+    --ink: #1a1c18;
+    --muted: #5b6156;
+    --line: #d8dcd3;
+    --paper: #f6f4ee;
+    --card: #fffcf7;
+    --go: #1b6b3a;
+    --go-bg: #e5f4ea;
+    --hold: #8a4b00;
+    --hold-bg: #f8edd9;
+    --fail: #8b1e1e;
+    --fail-bg: #f8e6e4;
+    --ok: #1b6b3a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.45 "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif; }
+  header { background: var(--ink); color: #f3f1ea; padding: 28px 20px 24px; }
+  header .kicker { letter-spacing: .12em; text-transform: uppercase; font: 600 11px/1.2 ui-sans-serif, system-ui, sans-serif; opacity: .7; }
+  h1 { font-size: 1.7rem; font-weight: 600; margin: 8px 0 6px; letter-spacing: -.02em; }
+  header p { margin: 0; color: #c9cdc4; font-size: .95rem; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
+  .verdicts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: -36px 0 28px; }
+  .pill { background: var(--go-bg); color: var(--go); border: 1px solid #b7dcc4; border-radius: 12px; padding: 14px 16px; box-shadow: 0 8px 24px rgba(26,28,24,.08); }
+  .pill .label { font: 600 11px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+  .pill .value { font-size: 1.45rem; font-weight: 650; margin-top: 4px; }
+  .pill .note { color: var(--muted); font-size: .85rem; margin-top: 4px; }
+  .banner { font: 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; margin: 0 0 28px; }
+  h2 { font-size: 1.25rem; margin: 28px 0 10px; }
+  h3 { font-size: 1.02rem; margin: 0 0 8px; }
+  p.lead { color: var(--muted); margin: 0 0 16px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .card.stress, .card.delay { background: var(--hold-bg); border-color: #e4d2ad; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; }
+  dt { color: var(--muted); font: 600 11px/1.4 ui-sans-serif, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+  dd { margin: 0; }
+  .tag { display: inline-block; font: 600 11px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; }
+  .tag.go { background: var(--go-bg); color: var(--go); }
+  .tag.hold { background: #f3e0bc; color: var(--hold); }
+  .tag.fail { background: var(--fail-bg); color: var(--fail); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 600 11px/1.2 ui-sans-serif, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86rem; }
+  .timeline { list-style: none; margin: 8px 0 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 54px 1fr; gap: 8px; padding: 5px 0; border-top: 1px solid rgba(0,0,0,.06); font-size: .92rem; }
+  .timeline .t { font: 600 12px/1.4 ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); }
+  footer { color: var(--muted); font-size: .85rem; margin-top: 36px; }
+  @media (max-width: 700px) {
+    .verdicts, .pair { grid-template-columns: 1fr; }
+    h1 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Single-hospital model · read-only run viewer</div>
+  <h1>Phase 1 + 2A–2C + 3A–3D verified</h1>
+  <p>Synthetic one-hospital day. Public data only. Locked v1 Constitution untouched. Verified Wednesday, December 2, 2026, Phase 2C added Dec 2, 2026 ET. Phase 3B added Dec 3, 2026 ET. Phases 3A and 3C added Dec 3, 2026 ET. Phase 3D added Dec 4, 2026 ET.</p>
+</header>
+<main>
+  <div class="verdicts">
+    <div class="pill">
+      <div class="label">Gemini post-build</div>
+      <div class="value">APPROVE</div>
+      <div class="note">Phase 2C post-build: no MUST, one SHOULD, two NITs.</div>
+    </div>
+    <div class="pill">
+      <div class="label">grok final review</div>
+      <div class="value">GO</div>
+      <div class="note">PHASE_2C_GO_NOGO.md · REVIEW VERSION 2C-GO-1. Phases 1, 2A, 2B stay GO.</div>
+    </div>
+  </div>
+
+  <div class="banner">FIXTURES 42/42 PASS | SMOKE AND DETERMINISM PASS | SCENARIOS 3/3 PASS | LAB SCENARIOS 3/3 PASS | PLACE SCENARIOS 3/3 PASS | RESOURCE SCENARIOS 3/3 PASS | MUTATIONS AND CONSERVATION PASS | INV-02 MAX_ACCEPTED_T REGRESSIONS PASS | INV-28 REGRESSIONS PASS | LAB VISIBILITY REGRESSIONS PASS | PLACE ROUTING REGRESSIONS PASS | RESOURCE CUSTODY REGRESSIONS PASS</div>
+
+  <div class="banner">FIXTURES 45/45 PASS | CS SCENARIOS 3/3 PASS</div>
+
+  <div class="banner">FIXTURES 48/48 PASS | SHIFT SCENARIOS 3/3 PASS</div>
+
+  <div class="banner">FIXTURES 51/51 PASS | RECORD SCENARIOS 3/3 PASS</div>
+
+  <div class="banner">FIXTURES 54/54 PASS | RXOPTIMA SCENARIOS 3/3 PASS</div>
+
+  <h2>Phase 3D — RxOptima read-only exports</h2>
+  <p class="lead">A pure module (rxoptima_export.py) turns an accepted run into four canonical JSON bundles for Workflow Mapper, Guideline Explorer, Formulary Watch and P&amp;T Monograph, each with a manifest bound to the source digest. No check.py edits; sibling apps byte-identical (2,718 files).</p>
+  <div class="card" style="margin-bottom:28px"><table>
+    <tbody>
+      <tr><td>INV-52</td><td>Export contract shape: each bundle and the four-bundle set match their closed tool contracts.</td></tr>
+      <tr><td>INV-53</td><td>Provenance and freshness: the manifest must match the accepted source run; stale or mixed sets are out of sync.</td></tr>
+      <tr><td>INV-54</td><td>Purity and traceability: bytes equal the deterministic projection of the run; no fabricated entities.</td></tr>
+      <tr><td>rxoptima_normal</td><td>Smoke run: all four bundles validate singly and as a set; two generations byte-identical.</td></tr>
+      <tr><td>rxoptima_stress</td><td>24h shift_stress run: Mapper steps 15 vs 9 (+3 transfers), Explorer queries 2 vs 1, Watch flags drug.short empty &rarr; restocked &rarr; emptied, Monograph +1 late administration (720 vs due 695).</td></tr>
+      <tr><td>rxoptima_illegal</td><td>Malformed, missing tool, missing field &rarr; INV-52; stale and mixed sets &rarr; INV-53; fabricated order id &rarr; INV-54; legal set passes before and after.</td></tr>
+      <tr><td>Sign-off</td><td>Gemini 4 Neon (high) APPROVE, Claude Opus APPROVE (subbing for grok). Suite: hospital/logs/verify-run-phase3d.txt, exit 0. 120 locked files SHA-unchanged.</td></tr>
+    </tbody></table></div>
+
+  <h2>Phase 3C — broken-record experiments (stale MAR / missed scan)</h2>
+  <p class="lead">A read-only module (record_view.py) derives each nurse's observed MAR from the untouched ground-truth ledger through declared faults. Zero checker hooks; ledger digest identical with and without faults.</p>
+  <div class="card" style="margin-bottom:28px"><table>
+    <tbody>
+      <tr><td>INV-49</td><td>Record-view purity: the observed view equals its permitted projection, never writes ground truth, no fabricated rows.</td></tr>
+      <tr><td>INV-50</td><td>Fault configuration and request validity: closed schema, real accepted events/actors/minutes, fail closed.</td></tr>
+      <tr><td>INV-51</td><td>Scan completeness: an accepted medication act lacking its matching scan is found at reconciliation.</td></tr>
+      <tr><td>record_normal</td><td>13 rows, observed view equals truth, 0 hidden events, 0 near misses.</td></tr>
+      <tr><td>record_stress</td><td>Same clinical stream and ledger digest. Stale MAR hides evt.005 from nurse B, who proposes a duplicate dose at t=30; ground truth rejects it (INV-10/15/16/17/18). Missed scan on evt.011 detected at t=50 (5 min latency). +2 hidden pairs, +1 near miss, +1 scan gap.</td></tr>
+      <tr><td>record_illegal</td><td>6 plants: fabricated row and ground-truth write &rarr; INV-49; bad event, bad actor, bad shape &rarr; INV-50; false scan certification &rarr; INV-51; legal continuation applies.</td></tr>
+      <tr><td>Sign-off</td><td>Gemini 4 Neon (high) APPROVE, Claude Opus APPROVE (subbing for grok). Suite: hospital/logs/verify-run-phase3c.txt, exit 0. 106 locked files SHA-unchanged.</td></tr>
+    </tbody></table></div>
+
+  <h2>Phase 3A — 24-hour multi-shift coverage</h2>
+  <p class="lead">Opt-in 24-hour profile: day roster [0,720), night roster [720,1440), one shift_handoff at t=720 and a final shift_change at t=1440. Legacy openings unchanged.</p>
+  <div class="card" style="margin-bottom:28px"><table>
+    <tbody>
+      <tr><td>INV-46</td><td>Roster coverage: the handoff covers each outgoing nurse and pharmacist exactly once.</td></tr>
+      <tr><td>INV-47</td><td>Handoff completeness: no responsibility missing, duplicated, or handed to an off-shift or wrong-role receiver.</td></tr>
+      <tr><td>INV-48</td><td>Cross-shift action and close: crew window, handoff at t=720, close at t=1440.</td></tr>
+      <tr><td>shift_normal</td><td>15 applied, 0 rejections; 2 items handed off; care continues to t=1440.</td></tr>
+      <tr><td>shift_stress</td><td>15 applied, 0 rejections; restock 680 &rarr; 710 forces 3 handed items vs 2, +1 night administration, +15 night nursing min, short slot 25 min late.</td></tr>
+      <tr><td>shift_illegal</td><td>6 plants: orphaned, off-shift, double-assigned &rarr; INV-47; day actor after handoff, early close &rarr; INV-48; event after close &rarr; INV-02+INV-28; legal continuation applies.</td></tr>
+      <tr><td>Sign-off</td><td>Gemini 4 Neon (high) APPROVE, Claude Opus APPROVE (subbing for grok). Suite: hospital/logs/verify-run-phase3a.txt, exit 0. 94 locked files SHA-unchanged.</td></tr>
+    </tbody></table></div>
+
+  <h2>Phase 3B — controlled-substance witnessing &amp; diversion</h2>
+  <p class="lead">One controlled item (hydromorphone 2 mg/1 mL, CII) held in a vault and the ADC. Strictly additive: new CS opening/formulary files only; all 42 prior fixtures, 12 prior scenarios, banner and digests unchanged.</p>
+  <div class="card" style="margin-bottom:28px"><table>
+    <tbody>
+      <tr><td>INV-43</td><td>Witnessed controlled waste: a distinct, available, authorized roster witness (no self, missing, or unknown witness).</td></tr>
+      <tr><td>INV-44</td><td>Custody transfer &amp; dose conservation: vault-to-ADC within vault balance, dispense from ADC only, per-dose mg given + wasted + returned + in custody = 2.</td></tr>
+      <tr><td>INV-45</td><td>Count reconciliation: witnessed vault/ADC count must equal the ledger exactly; any variance is a custody break.</td></tr>
+      <tr><td>cs_normal</td><td>12 applied, 0 rejections; vault/ADC 3/1 &rarr; 3/0; 1 mg given, 1 mg witnessed waste; both counts reconcile.</td></tr>
+      <tr><td>cs_stress</td><td>15 applied, 0 rejections; empty ADC forces 1 vault-to-ADC transfer, counts (2,2) vs (1,1), witness wait 3 min vs 0 (waste 383 vs 380).</td></tr>
+      <tr><td>cs_illegal</td><td>17 lines: self, unsigned, unknown witness &rarr; INV-43; over-waste &rarr; INV-44; short vault count &rarr; INV-45; legal continuation (12) applies.</td></tr>
+      <tr><td>Sign-off</td><td>Gemini 4 Neon (high) APPROVE, Claude Opus APPROVE (subbing for grok; full-project grok review after the Dec 7 reset). Suite: hospital/logs/verify-run-phase3b.txt, exit 0.</td></tr>
+    </tbody></table></div>
+
+  <h2>Hardening pass (post-2C)</h2>
+  <p class="lead">Independent ChatGPT (Codex) and Claude reviews; grok and Gemini triaged and agreed on five fixes. Only check.py and tests/run_all.py changed. Same 42/42 banner; locked specs, fixtures and scenarios are SHA-unchanged.</p>
+  <div class="card" style="margin-bottom:28px"><table>
+    <tbody>
+      <tr><td>Fixed</td><td>Resource verdict now type-preserving (1 no longer equals true); surrogate event_id no longer crashes the report; rejections.jsonl can no longer clobber an opening/formulary; legacy Normal verdict defined on blood.prbc openings; three 2C co-fire tests added.</td></tr>
+      <tr><td>Deferred</td><td>refuse_entry identity binding (needs a Constitution amendment; grok and Gemini both ruled it out under locked wording).</td></tr>
+      <tr><td>Sign-off</td><td>Gemini APPROVE, grok GO. Suite: hospital/logs/verify-run-phase2-hardening.txt, exit 0.</td></tr>
+    </tbody></table></div>
+
+  <h2>Astra hardening pass (10 items)</h2>
+  <div class="card" style="margin-bottom:28px"><table>
+    <tbody>
+      <tr><td>Fixed</td><td>Sibling opening/log clobber guard; LAB_DELAY and RESOURCE_NORMAL causal pins; short-drug exercise limited to formulary drugs; legacy illegal verdict no longer crashes on blood.prbc; held-duplicate credit survives later discontinue; INV-16/slot/observation-visibility perf cleanup (behavior-identical); four new regression tests (2-slot exit, INV-40 wrong unit, event_id vs observation_id lifetimes).</td></tr>
+      <tr><td>Skipped</td><td>Shared-helper refactor and shared-treatment-time matcher (reviewers split; deferred to Phase 3).</td></tr>
+      <tr><td>Sign-off</td><td>Gemini 4 Neon (high) APPROVE, grok GO. Suite: hospital/logs/verify-run-phase2-astra-hardening.txt, exit 0, banner unchanged. Only check.py and tests/run_all.py changed.</td></tr>
+    </tbody></table></div>
+
+  <h2>Phase 2C — non-drug countable resource (blood.prbc)</h2>
+  <p class="lead">One packed red cell unit id on the same shelf/bedside equations: dispense and return are transfers, administer is use, waste is destruction. No new event type, role, or place.</p>
+  <div class="card" style="margin-bottom:28px"><table>
+    <thead><tr><th>Id</th><th>Message</th><th>What resource_illegal caught</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">INV-40</td><td>Resource verify is not one packed red cell unit</td><td class="mono">evt.res.unit</td></tr>
+      <tr><td class="mono">INV-41</td><td>Resource id is not the catalog packed red cell unit (co-fires INV-29)</td><td class="mono">evt.res.ns</td></tr>
+      <tr><td class="mono">INV-42</td><td>Resource miss while a packed red cell unit is on the shelf</td><td class="mono">evt.res.miss</td></tr>
+    </tbody></table></div>
+  <div class="card" style="margin-bottom:28px"><table>
+    <thead><tr><th>Scenario</th><th>Only difference</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">resource_normal</td><td>blood.prbc shelf qty 2</td><td>0 rejections, 0 refusals, 0 misses, 5 closed, peak 4, bed.ms.01 released t=30, pt.005 admitted and closed t=90, blood.prbc final shelf 1</td></tr>
+      <tr><td class="mono">resource_stress</td><td>blood.prbc shelf qty 0</td><td>0 rejections, 1 refusal (pt.005 no_bed), 1 miss (order.001.01/slot.01 at t=10), 3 closed, peak 4, episode.001 stays open, blood.prbc final shelf 0</td></tr>
+      <tr><td class="mono">resource_illegal</td><td>planted resource faults</td><td>3 rejections (indexes 1, 3, 6: INV-29+INV-41, INV-40, INV-42); legal continuation closes pt.001</td></tr>
+    </tbody></table></div>
+
+  <h2>Phase 2B — second place type (ICU)</h2>
+  <p class="lead">A higher-watch <span class="mono">icu</span> bed alongside med-surg beds, on the same core events. An unstable patient is routed to ICU; a med-surg patient who turns unstable transfers under the same episode. No new event type, no new resource. Phase 1 and 2A fixtures and scenarios still pass 100%.</p>
+  <div class="card" style="margin-bottom:28px"><table>
+    <thead><tr><th>Id</th><th>Message</th><th>What place_illegal caught</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">INV-36</td><td>Watch flag is not a boolean</td><td class="mono">evt.place.flag</td></tr>
+      <tr><td class="mono">INV-37</td><td>Bed place_type does not match the required watch</td><td class="mono">evt.place.wrong</td></tr>
+      <tr><td class="mono">INV-38</td><td>Admit names a bed that is out of service</td><td class="mono">evt.place.down</td></tr>
+      <tr><td class="mono">INV-39</td><td>Transfer admit is not an open med-surg episode moving to icu after an unstable observation</td><td class="mono">evt.place.stay</td></tr>
+    </tbody></table></div>
+  <div class="card" style="margin-bottom:28px"><table>
+    <thead><tr><th>Scenario</th><th>Only difference</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">place_normal</td><td>bed.icu.01 in service</td><td>0 rejections, 0 refusals, 3 closed, peak 3, pt.001 in ICU t=0–30, pt.003 transfers to ICU at t=60, final drug.trap shelf 3</td></tr>
+      <tr><td class="mono">place_stress</td><td>bed.icu.01 out of service</td><td>0 rejections, 1 refusal (pt.001 no_bed at t=0), 2 closed, peak 2, pt.003 held on bed.ms.02 until t=70 (10 min longer), final drug.trap shelf 4</td></tr>
+      <tr><td class="mono">place_illegal</td><td>planted place faults</td><td>4 rejections (indexes 0, 1, 2, 5); legal continuation transfers to bed.icu.02 and closes</td></tr>
+    </tbody></table></div>
+
+  <h2>What Phase 2A added</h2>
+  <p class="lead">A lab result is a delayed <span class="mono">observe</span>. The event is logged at <span class="mono">collection_t</span> and becomes visible in clinical state only at <span class="mono">known_t</span>. The exit check reads it only then. No lab department and no new event type. Phase 1 fixtures and scenarios still pass 100%, with three new PASS lines (INV-33..35).</p>
+
+  <div class="card" style="margin-bottom:28px">
+    <table>
+      <thead><tr><th>Id</th><th>Message</th><th>What lab_illegal caught</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">INV-33</td><td>Lab times are not a both-or-neither pair of in-window integers</td><td class="mono">evt.lab.half, evt.lab.bool, evt.lab.window; evt.lab.float co-fires INV-24</td></tr>
+        <tr><td class="mono">INV-34</td><td>collection_t is not the event t, or collection_t is after known_t</td><td class="mono">evt.lab.order, evt.lab.clock</td></tr>
+        <tr><td class="mono">INV-35</td><td>Exit comparison counts a lab result that is not known yet</td><td class="mono">evt.lab.early co-fires INV-20</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Lab counterfactual — only turnaround changes</h2>
+  <p class="lead">Same five arrival payloads and the same orders for pt.001–pt.004. The only lab difference on the shared observation is <span class="mono">obs.001 known_t</span>: 30 versus 120. Delayed visibility holds bed.ms.01 and refuses the fifth arrival.</p>
+  <div class="pair">
+    <div class="card">
+      <h3>Lab Normal <span class="tag go">SCENARIO PASS</span></h3>
+      <dl>
+        <dt>Rejections</dt><dd>0</dd>
+        <dt>Misses</dt><dd>0</dd>
+        <dt>Refusals</dt><dd>0</dd>
+        <dt>Closed</dt><dd>5 of 5 admitted</dd>
+        <dt>Peak beds</dt><dd>4</dd>
+        <dt>Lab known</dt><dd class="mono">t = 30, known_t = 30</dd>
+        <dt>bed.ms.01</dt><dd>Released at t=30, so pt.005 admits at t=100</dd>
+      </dl>
+      <ul class="timeline">
+        <li><span class="t">t=0</span><span>pt.001 admits to bed.ms.01</span></li>
+        <li><span class="t">t=30</span><span>Lab result known immediately; bed released and episode closed</span></li>
+        <li><span class="t">t=40</span><span>pt.002, pt.003, pt.004 admit to the other three beds</span></li>
+        <li><span class="t">t=100</span><span>pt.005 admits onto the freed bed.ms.01</span></li>
+        <li><span class="t">t=170</span><span>All five episodes closed; shift ends at t=720</span></li>
+      </ul>
+    </div>
+    <div class="card delay">
+      <h3>Lab Delay <span class="tag hold">SCENARIO PASS</span></h3>
+      <dl>
+        <dt>Rejections</dt><dd>0</dd>
+        <dt>Misses</dt><dd>0</dd>
+        <dt>Refusals</dt><dd>1 · pt.005 = no_bed</dd>
+        <dt>Closed</dt><dd>4 (pt.005 never entered)</dd>
+        <dt>Peak beds</dt><dd>4</dd>
+        <dt>Lab known</dt><dd class="mono">t = 30, known_t = 120</dd>
+        <dt>bed.ms.01</dt><dd>Held 90 more minutes, until t=120</dd>
+      </dl>
+      <ul class="timeline">
+        <li><span class="t">t=0</span><span>pt.001 admits to bed.ms.01</span></li>
+        <li><span class="t">t=30</span><span>Lab collected, but the result stays pending until t=120</span></li>
+        <li><span class="t">t=40</span><span>pt.002, pt.003, pt.004 admit; all four beds are full</span></li>
+        <li><span class="t">t=100</span><span>pt.005 is refused: no_bed, because the exit still cannot see the lab</span></li>
+        <li><span class="t">t=120</span><span>Result becomes visible; bed.ms.01 is released and the episode closes</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Phase 1 counterfactual — a missed dose holds a bed</h2>
+  <p class="lead">Same six arrival payloads and the same orders. Stress skips the restock that Normal uses, misses order.002.01/slot.01, keeps pt.002 on bed.ms.02, and refuses arrival 5.</p>
+  <div class="pair">
+    <div class="card">
+      <h3>Normal <span class="tag go">SCENARIO PASS</span></h3>
+      <dl>
+        <dt>Rejections</dt><dd>0</dd>
+        <dt>Misses</dt><dd>0</dd>
+        <dt>Refusals</dt><dd>0</dd>
+        <dt>Closed</dt><dd>6 of 6</dd>
+        <dt>Peak beds</dt><dd>4 · all empty at end of shift</dd>
+      </dl>
+    </div>
+    <div class="card stress">
+      <h3>Stress <span class="tag hold">SCENARIO PASS</span></h3>
+      <dl>
+        <dt>Rejections</dt><dd>0</dd>
+        <dt>Misses</dt><dd>1 · order.002.01/slot.01</dd>
+        <dt>Refusals</dt><dd>1 · pt.005 = no_bed</dd>
+        <dt>Closed</dt><dd>4 closed, 1 still open (pt.002 on bed.ms.02)</dd>
+        <dt>Peak beds</dt><dd>4 · bed.ms.02 still occupied at t=720</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h2>Illegal days — reject and continue</h2>
+  <p class="lead">Planted faults are rejected; the rest of the day still applies. Phase 1 Illegal: 5 rejections. Lab Illegal: 7 rejections, then a legal release and close at t=40.</p>
+  <div class="pair">
+    <div class="card">
+      <h3>Illegal <span class="tag fail">5 rejections · PASS</span></h3>
+      <table>
+        <thead><tr><th>Event</th><th>Invariants</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">evt.005</td><td class="mono">INV-04</td></tr>
+          <tr><td class="mono">evt.007</td><td class="mono">INV-01, INV-10, INV-17</td></tr>
+          <tr><td class="mono">evt.013</td><td class="mono">INV-20</td></tr>
+          <tr><td class="mono">evt.014</td><td class="mono">INV-19</td></tr>
+          <tr><td class="mono">evt.020</td><td class="mono">INV-14, INV-16</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Lab Illegal <span class="tag fail">7 rejections · PASS</span></h3>
+      <table>
+        <thead><tr><th>Event</th><th>Invariants</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">evt.lab.half</td><td class="mono">INV-33</td></tr>
+          <tr><td class="mono">evt.lab.bool</td><td class="mono">INV-33</td></tr>
+          <tr><td class="mono">evt.lab.window</td><td class="mono">INV-33</td></tr>
+          <tr><td class="mono">evt.lab.order</td><td class="mono">INV-34</td></tr>
+          <tr><td class="mono">evt.lab.clock</td><td class="mono">INV-34</td></tr>
+          <tr><td class="mono">evt.lab.float</td><td class="mono">INV-24, INV-33</td></tr>
+          <tr><td class="mono">evt.lab.early</td><td class="mono">INV-20, INV-35</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <p>Independent suite: <span class="mono">hospital/logs/verify-run-phase2c.txt</span>, exit 0. Reviews: Gemini APPROVE, grok GO. Next step, per the go/no-go: Phase 3, operational and pharmacy experiments on the proven engine. This page is read-only and private to the tailnet. It is not published.</p>
+  </footer>
+</main>
+</body>
+</html>

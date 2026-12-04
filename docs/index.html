@@ -53,6 +53,10 @@
   </div>
   <p style="margin-top:12px" class="label">Each fixture is a tiny failing case proving its rule can actually fire. The suite also runs determinism, mutation and conservation checks. Earlier approved specs, fixtures and scenarios are checked byte-for-byte before every phase.</p>
 
+  <h2>Phases</h2>
+  <table><tr><th>Phase</th><th>What it added</th><th>Rules</th></tr><tr><td><strong>1</strong></td><td>The core 12-hour shift: admit, order, verify, dispense, give, observe, discharge, with bed, dose, stock and schedule rules.</td><td>INV-01 to INV-32</td></tr><tr><td><strong>2A</strong></td><td>Lab tests: collection clocks, result timing, and no discharge with a result still pending.</td><td>INV-33 to INV-35</td></tr><tr><td><strong>2B</strong></td><td>Places: watch flags, wrong-place and out-of-service beds, and patient transfers.</td><td>INV-36 to INV-39</td></tr><tr><td><strong>2C</strong></td><td>Shared resources such as blood units: unit tracking, naming, and misses caused by stockouts.</td><td>INV-40 to INV-42</td></tr><tr><td><strong>3A</strong></td><td>24-hour shifts: day-to-night handoff that covers every nurse and pharmacist and every open task.</td><td>INV-46 to INV-48</td></tr><tr><td><strong>3B</strong></td><td>Controlled substances: witnessed waste, vault-to-cabinet custody transfers, and count reconciliation.</td><td>INV-43 to INV-45</td></tr><tr><td><strong>3C</strong></td><td>Stale MAR views and missed barcode scans: what each person saw versus what really happened.</td><td>INV-49 to INV-51</td></tr><tr><td><strong>3D</strong></td><td>Read-only RxOptima export: data bundles for four pharmacy tools, checked for shape, freshness and traceability.</td><td>INV-52 to INV-54</td></tr></table>
+  <p class="label">Full results for every phase: <a href="report.html">scenario report</a>.</p>
+
   <h2>Sample runs</h2>
   <p>Three replays of the same unit, produced by the real checker:</p>
   <table>
@@ -99,6 +103,7 @@ python3 -B tests/run_all.py</pre>
   <h2>Links</h2>
   <div class="links">
     <a id="repo-hospital" href="https://github.com/kdumas31/hospital-sandbox">Hospital Sandbox repo</a>
+    <a href="report.html">Scenario report</a>
     <a href="https://rxoptima.app">rxoptima.app</a>
   </div>
 
