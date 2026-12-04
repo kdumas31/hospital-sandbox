@@ -1,0 +1,2 @@
+{"event_id":"evt.001","t":720,"event_type":"shift_change","actor_id":"actor.prescriber.01","duration_min":0}
+{"event_id":"evt.002","t":720,"event_type":"shift_change","actor_id":"actor.prescriber.01","duration_min":0,"expect_reject":"INV-28"}

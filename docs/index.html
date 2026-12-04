@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-Hospital Sandbox: a synthetic hospital that checks its own safety rules</title>
+<meta name="description" content="A deterministic, fully synthetic single-hospital simulation that checks 54 safety rules after every event. Built by Kevin Dumas, PharmD, RxOptima.">
+<style>
+  :root { --ink:#17202a; --muted:#5b6672; --line:#dfe5ea; --bg:#f7f9fb; --card:#fff; --accent:#0b6e6e; --bad:#b3261e; --good:#1b7a3d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:880px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.25rem; margin:40px 0 12px; }
+  p { margin:0 0 12px; }
+  .lede { font-size:1.15rem; color:var(--muted); }
+  .banner { background:#fff8e6; border:1px solid #f0d58a; border-radius:8px; padding:10px 14px; margin:20px 0; font-size:.95rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .num { font-size:1.9rem; font-weight:700; color:var(--accent); line-height:1.1; }
+  .label { color:var(--muted); font-size:.9rem; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:.95rem; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#eef2f5; font-weight:600; }
+  tr:last-child td { border-bottom:0; }
+  code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88rem; }
+  pre { background:#101820; color:#e8eef3; padding:14px 16px; border-radius:10px; overflow-x:auto; margin:0 0 12px; }
+  .pass { color:var(--good); font-weight:600; }
+  .fail { color:var(--bad); font-weight:600; }
+  ol.steps { padding-left:20px; } ol.steps li { margin-bottom:6px; }
+  .links a { display:inline-block; margin:4px 10px 4px 0; padding:8px 14px; border:1px solid var(--accent); border-radius:8px; color:var(--accent); text-decoration:none; font-weight:600; }
+  .links a.pending { border-style:dashed; color:var(--muted); border-color:var(--muted); cursor:default; }
+  footer { margin-top:48px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Single-Hospital Sandbox</h1>
+  <p class="lede">A tiny, made-up hospital on a computer that checks its own safety rules after every single event.</p>
+
+  <div class="banner"><strong>Synthetic data only. Not clinical advice.</strong> Every patient, drug, bed and event on this page is invented. Nothing here is medical or pharmacy guidance, and no real patient or health-system data was used.</div>
+
+  <h2>What it does</h2>
+  <p>The sandbox replays one 12-hour shift on a 4-bed medical-surgical unit as a list of events: admit a patient, order a drug, verify it, dispense it, give it, observe the patient, release the bed. After each event a checker asks, <em>"Is this still safe and consistent?"</em> The questions it asks are called <strong>invariants</strong>. If an event breaks one, it is rejected and the checker names the rule and the reason.</p>
+  <p>The same input always gives the same result, so it works as a repeatable test bed for pharmacy workflow tools (workflow mapping, guideline exploration, formulary watch, P&amp;T monographs) without ever touching real data.</p>
+
+  <h2>Verification</h2>
+  <div class="grid">
+    <div class="card"><div class="num">54</div><div class="label">safety rules (invariants)</div></div>
+    <div class="card"><div class="num">54 / 54</div><div class="label">rule fixtures pass</div></div>
+    <div class="card"><div class="num">8</div><div class="label">build phases verified</div></div>
+    <div class="card"><div class="num">0</div><div class="label">unexpected rejections in the normal and stress runs</div></div>
+  </div>
+  <p style="margin-top:12px" class="label">Each fixture is a tiny failing case proving its rule can actually fire. The suite also runs determinism, mutation and conservation checks. Earlier approved specs, fixtures and scenarios are checked byte-for-byte before every phase.</p>
+
+  <h2>Sample runs</h2>
+  <p>Three replays of the same unit, produced by the real checker:</p>
+  <table>
+    <tr><th>Scenario</th><th>Events</th><th>What happens</th><th>Result</th></tr>
+    <tr><td><strong>Normal</strong></td><td>55</td><td>6 patients each get one full care chain. All 6 episodes close and every bed ends empty. Peak 4 beds occupied.</td><td class="pass">0 rejections, all rules pass</td></tr>
+    <tr><td><strong>Stress</strong></td><td>44</td><td>Beds fill up. One patient misses a scheduled dose and keeps their bed. A 5th arrival is refused because no bed is free.</td><td class="pass">0 rejections, 1 missed dose, 1 refused arrival, all rules pass</td></tr>
+    <tr><td><strong>Deliberately illegal</strong></td><td>22</td><td>Planted mistakes, such as putting a second patient in an occupied bed, giving a dose to the wrong patient, or dispensing more than the shelf holds.</td><td class="fail">5 events rejected, each with its rule</td></tr>
+  </table>
+
+  <h2>Example: what a rejection looks like</h2>
+<pre>evt.005  t=1    REJECTED  INV-04: bed is already occupied
+evt.007  t=15   REJECTED  INV-01: identity fields differ from the applied binding
+                          INV-10: administer without live order, bedside dose, and exact patient match
+                          INV-17: dose_id is unknown, rebound, or already terminal
+evt.020  t=60   REJECTED  INV-14: shelf would become negative
+                          INV-16: quantity identity would break or quantity is set by documentation</pre>
+
+  <h2>The rules, in groups</h2>
+  <table>
+    <tr><th>Group</th><th>Examples</th></tr>
+    <tr><td>Patients and beds</td><td>One episode per patient, one patient per bed, entry fails closed when the unit is full.</td></tr>
+    <tr><td>People and time</td><td>Time only moves forward, the right role is on duty, shift handoff covers everyone exactly once.</td></tr>
+    <tr><td>Medication safety</td><td>Dispense needs a live verified order, allergy and dose-ceiling checks, no therapeutic duplicates.</td></tr>
+    <tr><td>Stock and custody</td><td>Counts never go negative, quantities are conserved, controlled substances need a witness.</td></tr>
+    <tr><td>Labs and places</td><td>Delayed lab results, pending results on exit, wrong place, out-of-service equipment.</td></tr>
+    <tr><td>Records and exports</td><td>Exports to RxOptima tools match the accepted run exactly.</td></tr>
+  </table>
+
+  <h2>Run it yourself</h2>
+<pre>cd hospital
+python3 -B tests/run_all.py</pre>
+  <p class="label">Python 3.9 or newer. Nothing to install.</p>
+
+  <h2>How it was built</h2>
+  <ol class="steps">
+    <li><strong>Brief first:</strong> who uses it and what they must see and decide.</li>
+    <li><strong>Spec:</strong> a numbered written spec for each phase.</li>
+    <li><strong>Builder:</strong> Codex builds the phase and runs the verify suite.</li>
+    <li><strong>Two independent reviewers:</strong> Gemini and Claude review read-only. Any must-fix goes back until both approve.</li>
+    <li><strong>Lock:</strong> approved files are hashed and cannot change later.</li>
+    <li><strong>Final review:</strong> Grok does a blunt full-project review against the original brief.</li>
+  </ol>
+
+  <h2>Links</h2>
+  <div class="links">
+    <a id="repo-hospital" href="https://github.com/kdumas31/hospital-sandbox">Hospital Sandbox repo</a>
+    <a href="https://rxoptima.app">rxoptima.app</a>
+  </div>
+
+  <footer>
+    Built by <strong>Kevin Dumas, PharmD (RxOptima).</strong> A pharmacist directing a multi-model AI build stack.<br>
+    All data on this page is synthetic. Not clinical advice.
+  </footer>
+</main>
+</body>
+</html>

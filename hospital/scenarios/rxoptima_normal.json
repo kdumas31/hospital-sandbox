@@ -1,0 +1,10 @@
+{
+  "opening": "opening.json",
+  "formulary": "formulary.json",
+  "ledger": "scenarios/smoke.jsonl",
+  "trials": [
+    {
+      "op": "legal"
+    }
+  ]
+}

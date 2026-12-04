@@ -1,0 +1,1 @@
+{"event_id":"evt.fx.44","t":0,"event_type":"vault_to_adc","actor_id":"actor.pharmacist.01","duration_min":5,"drug_id":"drug.hydromorphone","qty":4,"expect_reject":"INV-44"}

@@ -1,0 +1,110 @@
+{
+  "t": 0,
+  "shift": {
+    "start": 0,
+    "end": 1440
+  },
+  "beds": [
+    {
+      "bed_id": "bed.ms.01",
+      "place_type": "bed",
+      "occupancy": "empty",
+      "occupant_patient_id": null,
+      "occupant_episode_id": null
+    },
+    {
+      "bed_id": "bed.ms.02",
+      "place_type": "bed",
+      "occupancy": "empty",
+      "occupant_patient_id": null,
+      "occupant_episode_id": null
+    },
+    {
+      "bed_id": "bed.ms.03",
+      "place_type": "bed",
+      "occupancy": "empty",
+      "occupant_patient_id": null,
+      "occupant_episode_id": null
+    },
+    {
+      "bed_id": "bed.ms.04",
+      "place_type": "bed",
+      "occupancy": "empty",
+      "occupant_patient_id": null,
+      "occupant_episode_id": null
+    }
+  ],
+  "actors": [
+    {
+      "actor_id": "actor.prescriber.01",
+      "role": "prescriber",
+      "shift_start": 0,
+      "shift_end": 720
+    },
+    {
+      "actor_id": "actor.pharmacist.01",
+      "role": "pharmacist",
+      "shift_start": 0,
+      "shift_end": 720
+    },
+    {
+      "actor_id": "actor.nurse.01",
+      "role": "nurse",
+      "shift_start": 0,
+      "shift_end": 720
+    },
+    {
+      "actor_id": "actor.nurse.02",
+      "role": "nurse",
+      "shift_start": 0,
+      "shift_end": 720
+    }
+  ],
+  "shelf": [
+    {
+      "drug_id": "drug.short",
+      "qty": 0
+    },
+    {
+      "drug_id": "drug.trap",
+      "qty": 6
+    },
+    {
+      "drug_id": "drug.premix",
+      "qty": 1
+    }
+  ],
+  "restock_schedule": [
+    {
+      "t": 680,
+      "drug_id": "drug.short",
+      "qty": 1
+    }
+  ],
+  "night_actors": [
+    {
+      "actor_id": "actor.prescriber.02",
+      "role": "prescriber",
+      "shift_start": 720,
+      "shift_end": 1440
+    },
+    {
+      "actor_id": "actor.pharmacist.02",
+      "role": "pharmacist",
+      "shift_start": 720,
+      "shift_end": 1440
+    },
+    {
+      "actor_id": "actor.nurse.03",
+      "role": "nurse",
+      "shift_start": 720,
+      "shift_end": 1440
+    },
+    {
+      "actor_id": "actor.nurse.04",
+      "role": "nurse",
+      "shift_start": 720,
+      "shift_end": 1440
+    }
+  ]
+}

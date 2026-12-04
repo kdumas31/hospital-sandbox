@@ -1,0 +1,14 @@
+{
+  "opening": "opening.json",
+  "formulary": "formulary.json",
+  "ledger": "scenarios/smoke.jsonl",
+  "trials": [
+    {
+      "op": "legal"
+    },
+    {
+      "op": "fabricate",
+      "expect_reject": "INV-54"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "opening": "opening.json",
+  "formulary": "formulary.json",
+  "ledger": "scenarios/smoke.jsonl",
+  "trials": [
+    {
+      "op": "legal"
+    },
+    {
+      "op": "malformed",
+      "expect_reject": "INV-52"
+    },
+    {
+      "op": "missing_tool",
+      "expect_reject": "INV-52"
+    },
+    {
+      "op": "missing_field",
+      "expect_reject": "INV-52"
+    },
+    {
+      "op": "stale",
+      "expect_reject": "INV-53"
+    },
+    {
+      "op": "mixed",
+      "expect_reject": "INV-53"
+    },
+    {
+      "op": "fabricate",
+      "expect_reject": "INV-54"
+    },
+    {
+      "op": "legal"
+    }
+  ]
+}

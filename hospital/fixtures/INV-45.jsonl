@@ -1,0 +1,1 @@
+{"event_id":"evt.fx.45","t":0,"event_type":"cs_count","actor_id":"actor.pharmacist.01","duration_min":5,"drug_id":"drug.hydromorphone","location":"vault","counted_qty":2,"witness_actor_id":"actor.nurse.02","expect_reject":"INV-45"}

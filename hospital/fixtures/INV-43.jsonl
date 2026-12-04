@@ -1,0 +1,1 @@
+{"event_id":"evt.fx.43","t":0,"event_type":"waste_shelf","actor_id":"actor.pharmacist.01","duration_min":5,"drug_id":"drug.hydromorphone","qty":1,"expect_reject":"INV-43"}

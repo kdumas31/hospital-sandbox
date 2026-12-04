@@ -1,0 +1,1 @@
+{"event_id":"evt.fx.46","t":720,"event_type":"shift_handoff","actor_id":"actor.prescriber.02","duration_min":0,"transfers":[{"from_actor_id":"actor.nurse.01","to_actor_id":"actor.nurse.04","beds":[],"doses":[],"orders":[]},{"from_actor_id":"actor.pharmacist.01","to_actor_id":"actor.pharmacist.02","beds":[],"doses":[],"orders":[]}],"expect_reject":"INV-46"}

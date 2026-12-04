@@ -1,0 +1,1 @@
+{"op":"publish","event_id":"rec.fx.49","actor_id":"actor.nurse.02","t":0,"target":"observed","rows":[{"event_id":"evt.fabricated"}],"expect_reject":"INV-49"}

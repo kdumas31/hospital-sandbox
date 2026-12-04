@@ -1,0 +1,10 @@
+{
+  "opening": "scenarios/shift_opening_stress.json",
+  "formulary": "formulary.json",
+  "ledger": "scenarios/shift_stress.jsonl",
+  "trials": [
+    {
+      "op": "legal"
+    }
+  ]
+}

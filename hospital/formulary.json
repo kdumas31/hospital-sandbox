@@ -1,0 +1,28 @@
+[
+  {
+    "drug_id": "drug.short",
+    "dose_unit": "tablet",
+    "dose_ceiling": 4,
+    "route": "oral",
+    "allergen_keys": [],
+    "duplicate_group": "group.short"
+  },
+  {
+    "drug_id": "drug.trap",
+    "dose_unit": "tablet",
+    "dose_ceiling": 4,
+    "route": "oral",
+    "allergen_keys": [
+      "allergen.trap"
+    ],
+    "duplicate_group": "group.pair"
+  },
+  {
+    "drug_id": "drug.premix",
+    "dose_unit": "vial",
+    "dose_ceiling": 4,
+    "route": "iv",
+    "allergen_keys": [],
+    "duplicate_group": "group.pair"
+  }
+]

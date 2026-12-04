@@ -1,0 +1,1 @@
+{"op":"check_fault","event_id":"rec.fx.50","actor_id":"actor.nurse.02","t":0,"fault":{"kind":"lag_mar","actor_id":"actor.nurse.99","minutes":1},"expect_reject":"INV-50"}
