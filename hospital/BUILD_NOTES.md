@@ -24,7 +24,7 @@ The checker accepts `--opening PATH` and `--formulary PATH`. Their defaults reso
 
 Exit code 0 means a passing named scenario or zero rejections for any other filename. Code 1 means a failing scenario, at least one rejection for an unnamed file, or an INV-23 opening failure. The opening failure prints `INV-23 FAIL` and stops before reading the events or writing a rejection log. Command usage and file I/O failures exit 2. Smoke has no scenario verdict because §6 names only Normal, Stress, and Illegal.
 
-The system `python3` entry point on this machine is blocked by the Xcode license check. The observed runs used the installed Python 3.9.6 executable at `/Applications/Xcode.app/Contents/Developer/usr/bin/python3`.
+The system `python3` entry point on this machine is blocked by the Xcode license check. The observed runs used the installed Python 3.9.6 executable at `<python3>`.
 
 ## Capacity, shift, and supply
 
@@ -281,7 +281,7 @@ Checked both reviews against the constitution.
 10. **Applied for gate lists.** INV-30 and INV-32 now name the event types from section 5. The fixture co-fire notes still match because the fixtures were retained.
 11. **Applied.** The section 3 and INV-08 regression uses overlapping administrations. Both apply with distinct nurses, and the second is rejected with INV-08 when the same nurse performs both.
 
-The plain `python3` launcher reported an unaccepted Xcode license. The suite and all four CLI checks ran with `/Applications/Xcode.app/Contents/Developer/usr/bin/python3 -B`. CLI checks used copies of the scenario inputs in one temporary directory so the sibling comparison ran and the recorded rejection log was preserved.
+The plain `python3` launcher reported an unaccepted Xcode license. The suite and all four CLI checks ran with `<python3> -B`. CLI checks used copies of the scenario inputs in one temporary directory so the sibling comparison ran and the recorded rejection log was preserved.
 
 ```text
 FIXTURES 32/32 PASS | SMOKE AND DETERMINISM PASS | SCENARIOS 3/3 PASS | MUTATIONS AND CONSERVATION PASS
